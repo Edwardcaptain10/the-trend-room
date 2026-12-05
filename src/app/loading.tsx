@@ -1,0 +1,1 @@
+export default function Loading() { return <div className="mx-auto max-w-6xl px-4 mt-10" role="status" aria-label="Loading"><div className="h-8 w-48 bg-[var(--line)] animate-pulse" /><div className="mt-6 h-64 bg-[var(--line)] animate-pulse" /></div>; }

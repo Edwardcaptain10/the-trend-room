@@ -1,0 +1,9 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+:root { --bg:#F8F6F0; --fg:#111111; --card:#FFFFFF; --muted:#5b574e; --line:#e3ded2; }
+@media (prefers-color-scheme: dark) { :root { --bg:#111111; --fg:#F8F6F0; --card:#1b1b1b; --muted:#b5b0a3; --line:#2c2c2c; } }
+body { background: var(--bg); color: var(--fg); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid #C8A96B; outline-offset: 2px; }
+.ticker { animation: slide 38s linear infinite; }
+.ticker:hover { animation-play-state: paused; }
+@keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ticker { animation: none; } * { scroll-behavior: auto !important; } }
