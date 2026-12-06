@@ -54,15 +54,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
       {a.tags.length > 0 && <ul className="mt-8 flex flex-wrap gap-2">{a.tags.map((t) => <li key={t} className="text-sm border border-[var(--line)] px-2 py-1">#{t}</li>)}</ul>}
       <div className="mt-6 flex flex-wrap gap-3 text-sm" aria-label="Share this article">
-        <a className="underline hover:text-gold" target="_blank" rel="noopener noreferrer" href={`https://wa.me/?text=${enc(a.title + ' ' + url)}`}>WhatsApp</a>
-        <a className="underline hover:text-gold" target="_blank" rel="noopener noreferrer" href={`https://twitter.com/intent/tweet?text=${enc(a.title)}&url=${enc(url)}`}>X</a>
-        <a
-  href="https://www.facebook.com/share/1UMph37YWr/"
-  target="_blank"
-  rel="noopener noreferrer"
->
-  Facebook
-</a>
+        <a className="underline hover:text-gold" target="_blank" rel="noopener noreferrer" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://the-trend-room.netlify.app/article/${a.slug}`)}`}>Facebook</a>
+<a className="underline hover:text-gold" target="_blank" rel="noopener noreferrer" href={`https://x.com/intent/tweet?url=${encodeURIComponent(`https://the-trend-room.netlify.app/article/${a.slug}`)}&text=${encodeURIComponent(a.title)}`}>X</a>
       </div>
 
       <nav aria-label="More articles" className="mt-10 grid gap-4 sm:grid-cols-2 border-t border-[var(--line)] pt-6">
