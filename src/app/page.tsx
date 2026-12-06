@@ -3,6 +3,7 @@ import ArticleCard, { Badge, fmtDate } from '@/components/ArticleCard';
 import NewsletterForm from '@/components/NewsletterForm';
 import { getPublishedArticles, getCategories, getSiteSettings, namesIn } from '@/lib/data';
 import type { Article } from '@/lib/types';
+import ShareButtons from '@/components/ShareButtons';
 
 export const revalidate = 60;
 
