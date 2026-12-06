@@ -1,11 +1,21 @@
-export default function ShareButtons({ url, title }: { url: string; title: string }) {
-  const fb = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`;
-  const x = `https://x.com/intent/tweet?url=${encodeURIComponent(url)}&text=${encodeURIComponent(title)}`;
+'use client';
+
+export default function ShareButtons({ url, title }: { url?: string; title?: string }) {
+  const open = (network: 'fb' | 'x') => {
+    const shareUrl = url ?? window.location.href;
+    const shareTitle = title ?? document.title;
+    const link =
+      network === 'fb'
+        ? `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`
+        : `https://x.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareTitle)}`;
+    window.open(link, '_blank', 'noopener,noreferrer,width=600,height=500');
+  };
+
   return (
     <div>
-      <a href={fb} target="_blank" rel="noopener noreferrer">Share on Facebook</a>
+      <button type="button" onClick={() => open('fb')}>Share on Facebook</button>
       {' · '}
-      <a href={x} target="_blank" rel="noopener noreferrer">Share on X</a>
+      <button type="button" onClick={() => open('x')}>Share on X</button>
     </div>
   );
 }
