@@ -56,7 +56,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <div className="mt-6 flex flex-wrap gap-3 text-sm" aria-label="Share this article">
         <a className="underline hover:text-gold" target="_blank" rel="noopener noreferrer" href={`https://wa.me/?text=${enc(a.title + ' ' + url)}`}>WhatsApp</a>
         <a className="underline hover:text-gold" target="_blank" rel="noopener noreferrer" href={`https://twitter.com/intent/tweet?text=${enc(a.title)}&url=${enc(url)}`}>X</a>
-        <a className="underline hover:text-gold" target="_blank" rel="noopener noreferrer" href={`https://www.facebook.com/sharer/sharer.php?u=${enc(url)}`}>Facebook</a>
+        <a className="underline hover:text-gold" target="_blank" rel="noopener noreferrer" href={`https://www.facebook.com/share/1UMph37YWr/?u=${enc(url)}`}>Facebook</a>
       </div>
 
       <nav aria-label="More articles" className="mt-10 grid gap-4 sm:grid-cols-2 border-t border-[var(--line)] pt-6">
