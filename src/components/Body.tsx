@@ -23,7 +23,7 @@ function isSupabase(src: string) { try { return new URL(src).hostname.endsWith('
 export default function Body({ text }: { text: string }) {
   const blocks = parseMarkdown(text);
   return (
-    <div className="space-y-5 text-lg leading-8">
+    <div className="article-body space-y-5 text-lg leading-8">
       {blocks.map((b, i) => {
         switch (b.t) {
           case 'h':
