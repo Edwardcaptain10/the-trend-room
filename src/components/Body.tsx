@@ -30,7 +30,7 @@ export default function Body({ text }: { text: string }) {
             return b.level === 2
               ? <h2 key={i} className="font-display text-3xl font-extrabold leading-tight pt-6 pl-4 border-l-4 border-gold"><Inl nodes={b.c} /></h2>
               : b.level === 3
-                ? <h3 key={i} className="font-display text-2xl font-bold leading-snug pt-4"><Inl nodes={b.c} /></h3>
+                ? <h3 key={i} className="font-display text-2xl font-bold leading-snug pt-4 pl-4 border-l-4 border-gold"><Inl nodes={b.c} /></h3>
                 : <h4 key={i} className="font-display text-xl font-bold pt-2"><Inl nodes={b.c} /></h4>;
           case 'p': return <p key={i}><Inl nodes={b.c} /></p>;
           case 'ul': return <ul key={i} className="list-disc pl-6 space-y-2">{b.items.map((it, j) => <li key={j}><Inl nodes={it} /></li>)}</ul>;
