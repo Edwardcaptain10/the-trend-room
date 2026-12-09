@@ -4,9 +4,10 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import Body from '@/components/Body';
 import ArticleCard, { Badge, fmtDate } from '@/components/ArticleCard';
-import { getArticleBySlug, getPublishedArticles, incrementViews, getCategories, getComments } from '@/lib/data';
+import { getArticleBySlug, getPublishedArticles, getCategories, getComments } from '@/lib/data';
 import CommentForm from '@/components/CommentForm';
 import { fmtDate as fd } from '@/components/ArticleCard';
+import ViewTracker from '@/components/ViewTracker';
 
 export const revalidate = 60;
 const SITE = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
@@ -26,7 +27,6 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const a = await getArticleBySlug(slug);
   if (!a) notFound();
-  incrementViews(a.id);
   const { articles } = await getPublishedArticles(200);
   const i = articles.findIndex((x) => x.id === a.id);
   const newer = i > 0 ? articles[i - 1] : null, older = i >= 0 && i < articles.length - 1 ? articles[i + 1] : null;
@@ -39,6 +39,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
   return (
     <article className="mx-auto max-w-3xl px-4 mt-8">
+      <ViewTracker slug={a.slug} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />
       <nav aria-label="Breadcrumb" className="text-sm text-[var(--muted)]">
         <Link href="/" className="hover:text-gold">Home</Link> / {catSlug ? <Link href={`/${catSlug}`} className="hover:text-gold">{a.category}</Link> : a.category}
@@ -47,6 +48,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       <h1 className="mt-3 font-display text-4xl md:text-5xl font-extrabold leading-tight">{a.title}</h1>
       {a.excerpt && <p className="mt-4 text-xl text-[var(--muted)]">{a.excerpt}</p>}
       <p className="mt-4 text-sm text-[var(--muted)]">By <strong>{a.author}</strong> · {fmtDate(a.published_at)}{a.updated_at && new Date(a.updated_at) > new Date(a.published_at) ? ` · Updated ${fmtDate(a.updated_at)}` : ''} · {a.read_minutes} min read</p>
+      <p className="mt-2 text-sm text-[var(--muted)]">{(a.verified_view_count ?? 0).toLocaleString()} {(a.verified_view_count ?? 0) === 1 ? 'view' : 'views'}</p>
       {a.is_sponsored && <p className="mt-4 border border-[var(--line)] px-3 py-2 text-sm" role="note">Sponsored content: this article was paid for by a partner.</p>}
       {a.correction_note && <p className="mt-4 border-l-4 border-alert px-3 py-2 text-sm bg-[var(--card)]" role="note"><strong>Correction:</strong> {a.correction_note}</p>}
       {a.featured_image_url && <Image src={a.featured_image_url} alt={a.image_alt ?? a.title} width={1600} height={1000} priority className="mt-6 w-full h-auto" />}

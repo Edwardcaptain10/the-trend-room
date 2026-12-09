@@ -8,7 +8,7 @@ const toArticle = (r: Row): Article => ({
   category: r.categories?.name ?? 'General', format: r.format, author: r.profiles?.display_name ?? 'TTR Desk',
   published_at: r.published_at ?? r.updated_at, is_breaking: r.is_breaking, is_trending: r.is_trending, is_exclusive: r.is_exclusive,
   is_editors_pick: r.is_editors_pick, is_sponsored: r.is_sponsored, is_featured_hero: r.is_featured_hero, is_demo: r.is_demo,
-  view_count: Number(r.view_count ?? 0), read_minutes: Math.max(1, Math.round((r.body?.split(/\s+/).length ?? 0) / 220)),
+  view_count: Number(r.view_count ?? 0), verified_view_count: Number(r.verified_view_count ?? 0), legacy_view_count: Number(r.legacy_view_count ?? 0), read_minutes: Math.max(1, Math.round((r.body?.split(/\s+/).length ?? 0) / 220)),
 });
 
 export async function getPublishedArticles(limit = 60): Promise<{ articles: Article[]; demo: boolean }> {

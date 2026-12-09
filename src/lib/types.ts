@@ -4,6 +4,8 @@ export type Article = {
   published_at: string; is_breaking: boolean; is_trending: boolean; is_exclusive: boolean;
   is_editors_pick: boolean; is_sponsored: boolean; is_featured_hero: boolean; is_demo: boolean;
   view_count: number; read_minutes: number;
+    verified_view_count?: number;
+  legacy_view_count?: number;
 };
 export const FORMAT_LABELS: Record<string, string> = {
   breaking: 'TTR BREAKING', campus_watch: 'TTR CAMPUS WATCH', trend_alert: 'TTR TREND ALERT',
